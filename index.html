@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ECI自定义镜像演示</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f0f8ff;
+        }
+        h1 {
+            color: #1890ff;
+        }
+        .info {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h1>🎉 恭喜！</h1>
+        <p>这是一个通过阿里云ECI部署的自定义镜像应用</p>
+        <p>镜像构建：阿里云容器镜像服务</p>
+        <p>部署平台：弹性容器实例ECI</p>
+        <p>部署时间：<span id="time"></span></p>
+    </div>
+    <script>
+        document.getElementById('time').innerText = new Date().toLocaleString();
+    </script>
+</body>
+</html>
