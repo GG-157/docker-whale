@@ -1,25 +1,36 @@
-# 使用极简的busybox镜像（极小，几乎100%能拉取）
-FROM busybox:latest
+# 第一尝试：使用docker.m.daocloud.io镜像
+FROM docker.m.daocloud.io/library/busybox:latest
 
-# 创建静态HTML文件（内联生成，无需额外文件）
+# 创建自定义HTML页面
 RUN echo '<!DOCTYPE html>' > /index.html
-RUN echo '<html><head><title>北邮Docker实验</title>' >> /index.html
+RUN echo '<html><head><meta charset="UTF-8">' >> /index.html
+RUN echo '<title>北邮Docker实验 - 多源回退测试</title>' >> /index.html
 RUN echo '<style>' >> /index.html
-RUN echo 'body { font-family: Arial, sans-serif; text-align: center; padding-top: 100px; }' >> /index.html
-RUN echo '.card { background: white; padding: 30px; border-radius: 10px; display: inline-block; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }' >> /index.html
-RUN echo 'h1 { color: #1890ff; }' >> /index.html
+RUN echo 'body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; margin: 0; display: flex; justify-content: center; align-items: center; }' >> /index.html
+RUN echo '.card { background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center; max-width: 600px; }' >> /index.html
+RUN echo 'h1 { color: #1890ff; font-size: 2.5em; margin-bottom: 20px; }' >> /index.html
+RUN echo 'h2 { color: #333; font-size: 1.5em; margin-bottom: 30px; }' >> /index.html
+RUN echo '.info { background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; text-align: left; }' >> /index.html
+RUN echo '.success { color: #52c41a; font-weight: bold; font-size: 1.2em; }' >> /index.html
+RUN echo '.warning { color: #faad14; font-weight: bold; }' >> /index.html
 RUN echo '</style></head>' >> /index.html
-RUN echo '<body style="background: #f5f5f5;">' >> /index.html
+RUN echo '<body>' >> /index.html
 RUN echo '<div class="card">' >> /index.html
-RUN echo '<h1>✅ ECI自定义镜像构建成功</h1>' >> /index.html
-RUN echo '<p>北京邮电大学 Docker部署实验</p>' >> /index.html
-RUN echo '<p>镜像：busybox:latest</p>' >> /index.html
-RUN echo '<p>大小：~1.2MB</p>' >> /index.html
-RUN echo '<p>构建方式：内联HTML，无需额外文件</p>' >> /index.html
-RUN echo '</div></body></html>' >> /index.html
+RUN echo '<h1>北京邮电大学</h1>' >> /index.html
+RUN echo '<h2>计算机学院 - Docker镜像源测试</h2>' >> /index.html
+RUN echo '<div class="info">' >> /index.html
+RUN echo '<p><span class="success">✅ 镜像源测试成功</span></p>' >> /index.html
+RUN echo '<p><strong>使用的镜像源：</strong>docker.m.daocloud.io</p>' >> /index.html
+RUN echo '<p><strong>基础镜像：</strong>busybox:latest</p>' >> /index.html
+RUN echo '<p><strong>测试时间：</strong>$(date)</p>' >> /index.html
+RUN echo '<p class="warning">注：如果看到此页面，说明道客云镜像源可用</p>' >> /index.html
+RUN echo '</div>' >> /index.html
+RUN echo '<p>阿里云ECI部署实验 - 镜像源可用性测试</p>' >> /index.html
+RUN echo '</div>' >> /index.html
+RUN echo '</body></html>' >> /index.html
 
-# 暴露端口
+# 暴露80端口
 EXPOSE 80
 
-# 启动简单的HTTP服务器
+# 启动内置HTTP服务器
 CMD ["httpd", "-f", "-h", "/", "-p", "80"]
