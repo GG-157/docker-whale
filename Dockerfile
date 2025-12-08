@@ -1,9 +1,11 @@
-FROM python:3.9-slim
+# 使用官方Nginx镜像
+FROM nginx:alpine
 
-WORKDIR /app
-COPY . /app
+# 复制自定义网页
+COPY index.html /usr/share/nginx/html/
 
-RUN pip install -r requirements.txt
-
+# 暴露端口
 EXPOSE 80
-CMD ["python", "app.py"]
+
+# 启动Nginx
+CMD ["nginx", "-g", "daemon off;"]
